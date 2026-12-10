@@ -65,4 +65,4 @@ shape of the system without reverse-engineering it.
 | [0024](0024-check-shows-signed-versus-editable-and-never-penalises-privacy.md) | Check an image shows signed details apart from editable metadata, a proof ladder instead of a new score, a privacy-stripped copy, and never counts privacy against the file | Accepted |
 | [0025](0025-reader-fetches-from-official-government-hosts.md) | The reader fetches civic records straight from official government hosts, over HTTPS, from a fixed host list (supersedes ADR-0020 decision 5) | Accepted |
 | [0026](0026-attribution-only-redaction-of-accepted-adrs.md) | Accepted ADRs may take attribution-only redactions; the decision and its rationale never change | Accepted |
-| [0027](0027-embedded-daemon-wakes-no-agents-and-relays-only-by-choice.md) | The embedded daemon wakes no AI agents, and serves as a relay only by explicit choice | Proposed |
+| [0027](0027-embedded-daemon-wakes-no-agents-and-relays-only-by-choice.md) | The embedded daemon wakes no AI agents, and serves as a relay only by explicit choice | Accepted |

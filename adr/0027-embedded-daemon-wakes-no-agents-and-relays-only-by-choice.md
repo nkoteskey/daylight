@@ -1,9 +1,9 @@
 # 0027. The embedded daemon wakes no AI agents, and serves as a relay only by explicit choice
 
-- **Status:** Proposed
-- **Acceptance:** Prospective. Owner direction 2026-12-10 ("I like the daylight hardening") after a review of x0x 0.60–0.62; the decision touches source intake and the anonymity posture, so it stays Proposed until the owner accepts it.
+- **Status:** Accepted
+- **Acceptance:** Prospective. Owner direction 2026-12-10 ("I like the daylight hardening") after a review of x0x 0.60–0.62; owner accepted the ADR the same day ("I accept the daylight ADR's").
 - **Date:** 2026-12-10
-- **Deciders:** owner (pending); this session (drafting)
+- **Deciders:** owner; this session (drafting)
 - **Sources:** x0x `CHANGELOG.md` 0.60.0 (self-promoting community MASQUE relays), 0.62.0 (bundled harness wake supervisor, `/owner/harnesses`, rider inbox, Owner Sync v5), Unreleased (auto-promotion is relay-only); x0x `src/server/harness_supervisor.rs`; ADR-0003, ADR-0007, ADR-0009, ADR-0015; `docs/DESIGN_CONTRACT_SOURCE_INTAKE.md`
 
 > Derives from [`NORTH_STAR.md`](../docs/northstar/NORTH_STAR.md). NORTH_STAR wins on conflict.
