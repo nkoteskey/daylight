@@ -347,3 +347,46 @@ async fn throwaway_instances_are_distinct_and_wipe_clean() {
         .collect();
     assert!(leftovers.is_empty(), "{leftovers:?}");
 }
+
+/// The embedded daemon wakes no AI agents (ADR-0027). From x0x 0.62 the
+/// daemon carries a supervisor that starts a local AI CLI (claude, codex,
+/// gemini, …) when a message names a registered harness. A Daylight
+/// daemon must never register one: a woken agent would read mesh
+/// traffic, which on a reporter's device can include source intake.
+///
+/// At the pinned 0.59.0 the route does not exist (404). After a bump the
+/// route answers, and this asserts that nothing registered a harness and
+/// that no registry was written to disk. A failure here means the bump
+/// changed a default: read ADR-0027 before touching the assertion.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn embedded_daemon_registers_no_agent_harnesses() {
+    let tmp = tempfile::tempdir().unwrap();
+    let daemon = EmbeddedDaemon::start_in_with("h", tmp.path(), offline())
+        .await
+        .expect("start");
+    let client = Client::new(daemon.config().clone()).unwrap();
+
+    let resp = client
+        .execute(reqwest::Method::GET, "/owner/harnesses", None)
+        .await
+        .expect("request");
+    let status = resp.status().as_u16();
+    if status != 404 {
+        assert_eq!(status, 200, "unexpected status for /owner/harnesses");
+        let text = resp.text().await.expect("body");
+        let body: serde_json::Value = serde_json::from_str(&text).expect("json");
+        let listed = body["harnesses"].as_array().map_or(0, Vec::len);
+        assert_eq!(
+            listed, 0,
+            "embedded daemon has registered harnesses: {body}"
+        );
+    }
+    let data_dir = tmp.path().join("x0x-h");
+    assert!(
+        !data_dir.join("harnesses.json").exists(),
+        "a harness registry was written under {}",
+        data_dir.display()
+    );
+
+    daemon.shutdown().await.expect("shutdown");
+}
