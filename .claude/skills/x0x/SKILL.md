@@ -300,3 +300,22 @@ no streaming · KV is LWW · no voice/video in the daemon.
       on bump; any new endpoint shape tolerant of extra fields.
 - [ ] Device-target build (`aarch64-apple-ios`, `aarch64-linux-android`) in
       the gate, not just the simulator.
+- [ ] Bumping to x0x ≥ 0.60 (ADR-0027): the embedded config sets
+      `network.auto_promote_public = false` and leaves
+      `relay_service_enabled` unset or `false`, so no reporter device
+      becomes a relay by itself.
+- [ ] Bumping to x0x ≥ 0.62 (ADR-0027): nothing registers an AI agent
+      harness (`/owner/harnesses`); `embedded_daemon_registers_no_agent_harnesses`
+      still passes and still asserts an empty list. Harness, rider-inbox and
+      wake endpoints stay development-only.
+- [ ] Bumping to x0x ≥ 0.60 (anonymity, ADR-0009): the embedded config sets
+      `port_mapping_enabled = false` (no UPnP/NAT-PMP/PCP router ports opened
+      without the person knowing) and `mdns_enabled = false` (the daemon does
+      not announce itself to everyone on the same Wi-Fi). Both are
+      `pub(super)` on `DaemonConfig` at 0.62, so set them through serde
+      (serialize the default, patch the keys, deserialize) until upstream
+      exposes them; assert both in `tests/embedded.rs`.
+- [ ] Bumping to x0x ≥ 0.61: review address advertising (relay public
+      address in signed announcements, presence beacons, dial-back probes)
+      against ADR-0009 before merging; a follow-up ADR if it widens what
+      peers learn about a reporter or source device.
